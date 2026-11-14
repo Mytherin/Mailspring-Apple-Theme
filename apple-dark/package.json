@@ -6,7 +6,7 @@
   "description": "Apple Mail dark mode for Mailspring",
   "license": "",
   "engines": {
-    "mailspring": ""
+    "mailspring": "*"
   },
   "private": true
 }
