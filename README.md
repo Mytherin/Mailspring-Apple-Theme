@@ -31,12 +31,15 @@
 ## Installation
 
 1. Download **Apple.zip** (light) and/or **Apple-Dark.zip** (dark) from the [latest release](https://github.com/Mytherin/Mailspring-Apple-Theme/releases/latest) and unzip them.
-2. In Mailspring, open the theme picker (*Change Theme...*), choose *Install Theme...* and select the unzipped **`Apple`** folder. Repeat for **`Apple-Dark`**.
-3. Pick the theme you want in the theme picker.
+2. In Mailspring, choose **Install Theme...** and select the unzipped **`Apple`** folder. Repeat for **`Apple-Dark`**. The menu item is in:
+   - **Windows:** the menu button (☰) at the top right of the window
+   - **macOS:** the **Mailspring** menu
+   - **Linux:** the **Edit** menu
+3. Choose **Change Theme...** from the same menu and pick the theme you want.
 
 ### Follow the system light / dark mode
 
-In the theme picker, choose **Automatic**, then set:
+In the theme picker (**Change Theme...**), choose **Automatic**, then set:
 
 | Setting | Theme |
 | --- | --- |
@@ -61,7 +64,7 @@ Click the small arrow next to the first sidebar heading and choose **All Account
 
 Every color comes from a theme's `ui-variables.less`, and both palettes define the same variables. The other files in a theme's `styles/` folder are generated, so don't edit them directly; CI checks that they match `shared/styles/`.
 
-To try your changes, install `apple-light/` and `apple-dark/` as themes in Mailspring (*Install Theme...*). Mailspring copies the folder when installing, so reinstall after rebuilding.
+To try your changes, install `apple-light/` and `apple-dark/` with **Install Theme...** (see Installation). Mailspring copies the folder when installing, so reinstall after rebuilding.
 
 ### Releasing
 
