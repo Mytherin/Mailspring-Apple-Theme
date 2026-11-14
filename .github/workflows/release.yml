@@ -1,0 +1,37 @@
+name: Release
+
+# Push a version tag (e.g. `git tag v1.1.0 && git push origin v1.1.0`) to
+# publish a GitHub Release with installable theme zips attached.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build theme zips
+        run: bash package.sh
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'EOF'
+          ## Install
+
+          1. Download **Apple.zip** (light) and/or **Apple-Dark.zip** (dark) below and unzip them.
+          2. In Mailspring choose *Install Theme...* and pick the unzipped `Apple` folder; repeat for `Apple-Dark`.
+          3. Open *Change Theme...* and pick a theme, or choose **Automatic** and set *When light* to **Apple** and *When dark* to **Apple Dark** to follow your system.
+          EOF
+          gh release create "$GITHUB_REF_NAME" dist/Apple.zip dist/Apple-Dark.zip \
+            --title "$GITHUB_REF_NAME" --notes-file notes.md --generate-notes

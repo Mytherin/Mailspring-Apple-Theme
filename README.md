@@ -9,6 +9,12 @@ My Mailspring community post
 
 https://community.getmailspring.com/t/apple-theme-for-mailspring/5583
 
+**Install:**
+
+Download **Apple.zip** (light) and/or **Apple-Dark.zip** (dark) from the [latest release](https://github.com/Mytherin/Mailspring-Apple-Theme/releases/latest) and unzip them, then follow the steps below.
+
+To publish a new release, bump `version` in both `package.json` files, then push a tag (`git tag v1.2.0 && git push origin v1.2.0`). GitHub Actions builds the zips with `package.sh` and attaches them to the release.
+
 **Dark mode:**
 
 The `apple-dark` folder is a second theme, **Apple Dark**, that uses the Apple Mail dark mode colors.
