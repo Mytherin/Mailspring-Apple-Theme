@@ -1,0 +1,24 @@
+name: Check
+
+# Fails if a theme folder is out of date with shared/styles (run
+# `node build.js` and commit) and makes sure the release zips still build.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Themes are up to date with shared/styles
+        run: node build.js --check
+
+      - name: Release zips build
+        run: bash package.sh
