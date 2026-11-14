@@ -187,3 +187,25 @@ body.platform-win32 .sheet-toolbar-container .button-group .btn.btn-toolbar {
 .thread-search-bar .search-accessory.search {
   margin-right: 6px;
 }
+
+// Center every toolbar item vertically instead of relying on stacked
+// margin-tops (which left standalone buttons like the sidebar toggle and
+// compose a few pixels higher than the message buttons).
+.sheet-toolbar .item-container {
+  align-items: center;
+}
+
+.sheet-toolbar .item-container > .btn.btn-toolbar,
+.sheet-toolbar .item-container > .button-group,
+.sheet-toolbar .item-container > .thread-search-bar,
+.sheet-toolbar .message-toolbar-items,
+.sheet-toolbar .message-toolbar-items .btn.btn-toolbar,
+.sheet-toolbar .message-toolbar-items .button-group {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.sheet-toolbar .message-toolbar-items {
+  display: flex;
+  align-items: center;
+}
