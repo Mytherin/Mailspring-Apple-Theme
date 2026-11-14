@@ -22,7 +22,7 @@ jobs:
       - name: Build theme zips
         run: bash package.sh
 
-      - name: Create release
+      - name: Create or update release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -33,5 +33,12 @@ jobs:
           2. In Mailspring choose **Install Theme...** and pick the unzipped `Apple` folder; repeat for `Apple-Dark`. It's in the ☰ menu at the top right on Windows, the **Mailspring** menu on macOS, and the **Edit** menu on Linux.
           3. Choose **Change Theme...** from the same menu and pick a theme, or choose **Automatic** and set *When light* to **Apple** and *When dark* to **Apple Dark** to follow your system.
           EOF
-          gh release create "$GITHUB_REF_NAME" dist/Apple.zip dist/Apple-Dark.zip \
-            --title "$GITHUB_REF_NAME" --notes-file notes.md --generate-notes
+          # Re-pushing a tag (e.g. after moving it) updates the existing
+          # release: its zips are replaced and its notes rewritten.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/Apple.zip dist/Apple-Dark.zip --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" dist/Apple.zip dist/Apple-Dark.zip \
+              --title "$GITHUB_REF_NAME" --notes-file notes.md --generate-notes
+          fi

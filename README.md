@@ -77,6 +77,13 @@ git push origin v1.2.0
 
 GitHub Actions builds the zips and publishes them on a new release. (On a fork, enable Actions in the repository's *Actions* tab first.)
 
+To republish an existing release (for example after a fix), move the tag and push it again; the workflow replaces that release's zips:
+
+```sh
+git tag -f -a v1.2.0 -m "v1.2.0"
+git push -f origin v1.2.0
+```
+
 ## Credits
 
 - Based on Jamie Wilson's [Darkside](http://jamiewilson.io) theme.
