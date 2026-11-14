@@ -364,3 +364,55 @@ body.platform-win32 .token.invalid:hover {
     font-size: 13px;
   }
 }
+
+// Bottom action bar (Send, Send Later, reminders, attach, delete):
+// even padding, the same 22px left edge as the header fields and
+// formatting bar, and every control the same height so they line up.
+.composer-inner-wrap .composer-action-bar-wrap .composer-action-bar-content {
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px !important;
+}
+
+.composer-full-window .composer-inner-wrap .composer-action-bar-wrap {
+  background: @apple-composer-bg !important;
+}
+
+.composer-action-bar-content .btn.btn-toolbar {
+  height: 30px;
+  min-width: 30px;
+  margin: 0;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.composer-action-bar-content .btn.btn-toolbar:hover {
+  background: @apple-format-bg;
+}
+
+.composer-action-bar-content .composer-action-bar-plugins {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.composer-action-bar-content .button-dropdown.btn-send {
+  height: 30px;
+  margin: 0;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.composer-action-bar-content .button-dropdown.btn-send .primary-item,
+.composer-action-bar-content .button-dropdown.btn-send .secondary-picker {
+  height: 30px;
+  line-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  left: 0 !important;
+}
