@@ -54,10 +54,6 @@ body.platform-win32 .sheet-toolbar-container .btn-toolbar:hover {
   transform: translateX(-25px);
 }
 
-.sheet-toolbar .btn-toolbar {
-  box-shadow: 0 0 0 1px @border-color;
-}
-
 // Let toolbar define outer padding/margin
 .sheet-toolbar .btn-toolbar:only-of-type {
   margin-right: 0;
@@ -102,19 +98,6 @@ body.platform-win32 .sheet-toolbar-container .btn-toolbar {
   padding: 0 10px !important;
 }
 
-.sheet-toolbar .button-group {
-  display: inline-block !important;
-}
-
-.sheet-toolbar .button-group .btn.btn-toolbar:last-child {
-  margin-left: -6px !important;
-  border-right: 1px solid @apple-toolbar-divider !important;
-  height: 14px !important;
-  display: inline-grid !important;
-  transform: translateY(6px) !important;
-  margin-right: -11px !important;
-}
-
 body.platform-linux .toolbar-menu-control .btn-toolbar, body.platform-win32.window-type-default .toolbar-menu-control .btn-toolbar {
   margin-left: 11px;
   transform: translateY(3px);
@@ -122,4 +105,85 @@ body.platform-linux .toolbar-menu-control .btn-toolbar, body.platform-win32.wind
 
 .sheet-toolbar .btn-toolbar img.content-mask {
   background-color: @apple-toolbar-icon !important;
+}
+//====================================================
+//  Apple-style toolbar capsules
+//====================================================
+//
+// Measured from Apple Mail: buttons sit in fully rounded capsules with a
+// hairline border; related actions (e.g. archive / trash / junk) share one
+// capsule with short dividers between them. Mailspring only groups buttons
+// like this on macOS, so do it for every platform here.
+
+@apple-capsule-height: 32px;
+
+.sheet-toolbar .btn.btn-toolbar,
+body.platform-win32 .sheet-toolbar-container .btn.btn-toolbar,
+.sheet-toolbar .button-group {
+  height: @apple-capsule-height;
+  line-height: @apple-capsule-height;
+  border-radius: (@apple-capsule-height / 2);
+  background: @apple-capsule-bg;
+  box-shadow: 0 0 0 1px @apple-capsule-border;
+  border: none;
+}
+
+.sheet-toolbar .btn.btn-toolbar,
+body.platform-win32 .sheet-toolbar-container .btn.btn-toolbar {
+  min-width: 40px;
+  padding: 0 12px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.platform-win32 .sheet-toolbar-container .btn.btn-toolbar:hover {
+  background: @apple-capsule-hover-bg;
+}
+
+.sheet-toolbar .button-group {
+  display: flex;
+  align-items: center;
+  margin-top: 0;
+}
+
+// Buttons inside a group: no capsule of their own, short dividers between.
+.sheet-toolbar .button-group .btn.btn-toolbar,
+body.platform-win32 .sheet-toolbar-container .button-group .btn.btn-toolbar {
+  position: relative;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  border-radius: (@apple-capsule-height / 2);
+}
+
+.sheet-toolbar .button-group .btn.btn-toolbar:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background: @apple-capsule-divider;
+}
+
+// Compose button: a capsule like the others.
+.sheet-toolbar .btn.btn-toolbar.item-compose {
+  opacity: 1;
+  background: @apple-capsule-bg;
+  box-shadow: 0 0 0 1px @apple-capsule-border;
+}
+
+.thread-search-bar.placeholder .tokenizing-contenteditable .layer-tokens {
+  color: @apple-search-placeholder;
+}
+
+.thread-search-bar {
+  font-size: 13px;
+  padding-left: 10px;
+}
+
+.thread-search-bar .search-accessory.search {
+  margin-right: 6px;
 }
