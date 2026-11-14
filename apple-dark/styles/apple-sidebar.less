@@ -19,92 +19,161 @@
   }
 }
 
+.column-RootSidebar,
+.toolbar-RootSidebar {
+  height: 100%;
+  min-width: 190px !important;
+  max-width: 190px !important;
+  position: relative;
+  width: 190px !important;
+  border-right: 1px solid @apple-sidebar-divider;
+  z-index: 99;
+}
+
 .notifications {
   box-shadow: none;
 }
 
-// Refactored this to make sure all items
-// in sidebar always align left with each other
+// The sidebar spans the full column width so the selection highlight can
+// too; the horizontal inset lives on .account-sidebar-sections instead.
 .account-sidebar {
   // make absolute elements (like compose button)
-  // relate to the sidear, not the column
+  // relate to the sidebar, not the column
   position: relative;
-  margin: @sidebar-margin;
+  margin: 0 0 @sidebar-margin 0;
+}
+
+//====================================================
+//  Layout (measured from Apple Mail on macOS)
+//====================================================
+//
+//  - 32px rows, no gaps between them
+//  - selection: rounded rect (7px radius) inset 11px left / 13px right,
+//    spanning the full width even for nested items
+//  - chevron, then icon, then name; nested items indent 14px
+//  - unread counts right-aligned, 10px inside the selection edge
+
+@apple-sidebar-inset-left: 11px;
+@apple-sidebar-inset-right: 13px;
+@apple-sidebar-row: 32px;
+
+.account-sidebar-sections {
+  // Containing block for the selection highlight (see .item.selected).
+  position: relative;
+  padding: 0 @apple-sidebar-inset-right 0 @apple-sidebar-inset-left;
 }
 
 .outline-view {
   margin-bottom: @sidebar-margin;
 }
 
-// Section headers
-.account-sidebar .heading {
-  font-size: 12px;
-  font-weight: bold;
-  color: @apple-sidebar-heading;
-  margin-bottom: 10px;
-  padding: 0;
+.outline-view .item-container {
+  display: flex;
+  padding-bottom: 0;
 }
 
-// Down arrow icon
+.outline-view .item-children {
+  padding-left: 14px;
+}
+
+.account-sidebar .item,
+.account-sidebar .item.selected {
+  height: @apple-sidebar-row;
+  line-height: @apple-sidebar-row;
+  color: @sidebar-text;
+  font-size: 13px;
+  font-weight: 400;
+  padding-right: 10px;
+  background: transparent;
+}
+
+.account-sidebar .item .icon {
+  padding-right: 12px;
+}
+
+// Keep item contents above the selection highlight.
+.account-sidebar .item > *,
+.account-sidebar .disclosure-triangle {
+  position: relative;
+  z-index: 1;
+}
+
+// Section headers
+.outline-view .heading {
+  display: block;
+}
+
+.account-sidebar .heading {
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 14px;
+  letter-spacing: normal;
+  color: @apple-sidebar-heading;
+  margin: 0 0 4px 0;
+  padding: 0 0 0 9px;
+}
+
+// Account switcher (down arrow next to the first heading)
 .account-switcher {
   height: 14px;
   width: 16px;
   top: 0;
-  right: 0;
+  right: @apple-sidebar-inset-right;
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0.5;
-  transition: opacity 200ms;
-  &:hover {
-    opacity: 1;
-  }
+  opacity: 1 !important;
 }
 
-
-
-.account-sidebar .item,
-.account-sidebar .item.selected {
-  color: @sidebar-text;
-  font-size: 13px;
-  font-weight: 400;
-  // Room for the selected capsule's rounded end past the unread count.
-  padding-right: 8px;
+.account-switcher > img {
+  -webkit-mask-image: url(../static/images/composer/icon-composer-dropdown@1x.png) !important;
+  opacity: 1 !important;
 }
 
-.account-sidebar .item.selected {
-  background: transparent;
-  color: @active-sidebar-text;
-}
-
-// Item expansion icon wrapper
+// Disclosure chevron: points right when collapsed, down when expanded.
 .disclosure-triangle {
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 0;
-  width: 15px;
+  width: 18px;
+  height: @apple-sidebar-row;
 }
 
-// Item expansion icon
+.disclosure-triangle div,
+.disclosure-triangle.collapsed div {
+  width: 6px;
+  height: 6px;
+  border: none;
+  border-right: 1.5px solid @apple-sidebar-heading;
+  border-bottom: 1.5px solid @apple-sidebar-heading;
+  transform-origin: center;
+}
+
 .disclosure-triangle div {
-  border-left-color: fade(@sidebar-text, 50%);
-  border-top-width: 3px;
-  border-bottom-width: 3px;
-  border-left-width: 5px;
-  transform-origin: 2px;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.disclosure-triangle.collapsed div {
+  transform: translateX(-2px) rotate(-45deg);
 }
 
 //====================================================
 //  Sidebar Icons
 //====================================================
 
+// Monochrome, same color as the text.
 .account-sidebar .item img.content-mask,
 .account-sidebar .add-item-button img {
-  background-color: @sidebar-text;
+  background-color: @apple-sidebar-icon !important;
 }
 
-.account-sidebar .item.selected img.content-mask {
-  background-color: @active-sidebar-text;
+.account-sidebar .add-item-button img #Starred {
+  background-color: @apple-starred !important;
+}
+
+.outline-view .heading .add-item-button img {
+  background: @apple-sidebar-heading !important;
 }
 
 .outline-view .item-container.dropping {
@@ -119,25 +188,57 @@
   background-color: @accent;
 }
 
-.outline-view .heading .add-item-button img {
-  background: fade(@sidebar-text, 50%);
-}
-
 //====================================================
-//  Sidebar Count Badges
+//  Sidebar Counts
 //====================================================
 
+// Plain grey numbers, right-aligned; no badges.
+.outline-view .item .item-count-box,
 .outline-view .item .item-count-box.alt-count {
-  background: @apple-badge-bg;
-  color: @apple-badge-text;
-  border-radius: 12px;
-  padding-left: 4px;
-  padding-right: 4px;
+  order: 3;
+  margin-left: auto;
+  padding: 0 0 0 8px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: @apple-sidebar-count;
+  font-size: 13px;
+  font-weight: 400;
 }
 
-.outline-view .item .item-count-box {
-  color: @accent;
-  box-shadow: inset 0 0 0 1px fade(@accent, 50%);
+//====================================================
+//  Selected Item
+//====================================================
+
+// A rounded rect drawn behind the row, spanning the full sidebar width
+// (positioned against .account-sidebar-sections, so nesting depth doesn't
+// matter). The text and icon turn blue.
+.account-sidebar .item.selected {
+  color: @apple-sidebar-selected-text-active;
+}
+
+.account-sidebar .item.selected::before {
+  content: '';
+  position: absolute;
+  left: @apple-sidebar-inset-left;
+  right: @apple-sidebar-inset-right;
+  height: @apple-sidebar-row;
+  border-radius: 7px;
+  background: @apple-sidebar-selected-bg;
+  pointer-events: none;
+}
+
+.account-sidebar .item.selected img.content-mask {
+  background-color: @apple-sidebar-selected-text-active !important;
+}
+
+// Window in the background: keep the highlight, drop the blue.
+body.is-blurred .account-sidebar .item.selected {
+  color: @apple-sidebar-selected-text;
+}
+
+body.is-blurred .account-sidebar .item.selected img.content-mask {
+  background-color: @apple-sidebar-icon !important;
 }
 
 //====================================================
@@ -190,58 +291,14 @@
   padding: 0;
 }
 
-// we now offset the margin on scrollbar
-// in sidebar since it's position: relative
-.account-sidebar .scrollbar-track {
-  margin-right: -@sidebar-margin;
-}
-
 // and lighten the handle background
 .account-sidebar .scrollbar-track .scrollbar-handle {
   background: fade(lighten(@sidebar, 50%), 40%);
 }
 
-// Selected item: blue capsule with white text and icon, like Apple Mail.
-// (Turns grey when the window is in the background; see end of file.)
-.account-sidebar-sections .item-container .item.selected {
-  background: @apple-sidebar-active-bg !important;
-  border-radius: 99px;
-  color: @apple-sidebar-active-text !important;
-  padding-left: 16px !important;
-  margin-left: -16px !important;
-}
-
-.outline-view .heading {
-  display: block;
-}
-
-.column-RootSidebar,
-.toolbar-RootSidebar {
-  height: 100%;
-  min-width: 190px !important;
-  max-width: 190px !important;
-  position: relative;
-  width: 190px !important;
-  border-right: 1px solid @apple-sidebar-divider;
-  z-index: 99;
-}
-
-.outline-view .item-container {
-  display: flex;
-  padding-bottom: 4px;
-}
-
-.account-sidebar .item img.content-mask, .account-sidebar .add-item-button img {
-  background-color: @apple-sidebar-icon !important;
-}
-
-.account-sidebar .add-item-button img #Starred {
-  background-color: @apple-starred !important;
-}
-
-.account-sidebar {
-  margin-top: 0px !important;
-}
+//====================================================
+//  Misc
+//====================================================
 
 .thread-list .thread-icon.thread-icon-star, .thread-list .thread-icon-star-on-hover:hover {
   background-color: @apple-star;
@@ -253,43 +310,4 @@
 
 .sidebar-activity {
   background: @apple-sidebar-bg;
-}
-
-.account-switcher {
-  opacity: 1 !important;
-}
-
-.account-switcher > img {
-  -webkit-mask-image: url(../static/images/composer/icon-composer-dropdown@1x.png) !important;
-  opacity: 1 !important;
-}
-// Selected item contents: white icon and count badge on the blue capsule.
-.account-sidebar-sections .item-container .item.selected img.content-mask {
-  background-color: @apple-sidebar-active-text !important;
-}
-
-.account-sidebar-sections .item-container .item.selected .item-count-box,
-.account-sidebar-sections .item-container .item.selected .item-count-box.alt-count {
-  background: fade(@apple-sidebar-active-text, 25%);
-  color: @apple-sidebar-active-text;
-  box-shadow: none;
-  border-radius: 12px;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-// Window in the background: grey capsule with normal text, like Apple Mail.
-body.is-blurred .account-sidebar-sections .item-container .item.selected {
-  background: @apple-sidebar-selected-bg !important;
-  color: @apple-sidebar-selected-text !important;
-}
-
-body.is-blurred .account-sidebar-sections .item-container .item.selected img.content-mask {
-  background-color: @apple-sidebar-icon !important;
-}
-
-body.is-blurred .account-sidebar-sections .item-container .item.selected .item-count-box,
-body.is-blurred .account-sidebar-sections .item-container .item.selected .item-count-box.alt-count {
-  background: @apple-badge-bg;
-  color: @apple-badge-text;
 }
