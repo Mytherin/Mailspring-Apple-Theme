@@ -20,10 +20,4 @@ You can also pick **Apple Dark** directly if you always want it dark.
 
 For developers: all colors live in `styles/ui-variables.less` (light) and `apple-dark/styles/ui-variables.less` (dark). The other stylesheets are shared. After editing anything in `styles/`, run `node build-dark.js` to copy the changes into `apple-dark/styles`.
 
-**Requirements:**
-
-Requires Mailspring avatars addon*
-
-https://github.com/Striffly/mailspring-avatars/releases
-
 *Note: I am not affiliated with apple at all*
