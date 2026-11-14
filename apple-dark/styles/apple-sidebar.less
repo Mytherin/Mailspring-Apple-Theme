@@ -68,7 +68,8 @@
   color: @sidebar-text;
   font-size: 13px;
   font-weight: 400;
-  padding-right: 0;
+  // Room for the selected capsule's rounded end past the unread count.
+  padding-right: 8px;
 }
 
 .account-sidebar .item.selected {
@@ -200,10 +201,12 @@
   background: fade(lighten(@sidebar, 50%), 40%);
 }
 
-.account-sidebar-sections section .item-container .item.selected {
-  background: @apple-sidebar-selected-bg !important;
-  border-radius: 6px;
-  color: @apple-sidebar-selected-text !important;
+// Selected item: blue capsule with white text and icon, like Apple Mail.
+// (Turns grey when the window is in the background; see end of file.)
+.account-sidebar-sections .item-container .item.selected {
+  background: @apple-sidebar-active-bg !important;
+  border-radius: 99px;
+  color: @apple-sidebar-active-text !important;
   padding-left: 16px !important;
   margin-left: -16px !important;
 }
@@ -259,4 +262,34 @@
 .account-switcher > img {
   -webkit-mask-image: url(../static/images/composer/icon-composer-dropdown@1x.png) !important;
   opacity: 1 !important;
+}
+// Selected item contents: white icon and count badge on the blue capsule.
+.account-sidebar-sections .item-container .item.selected img.content-mask {
+  background-color: @apple-sidebar-active-text !important;
+}
+
+.account-sidebar-sections .item-container .item.selected .item-count-box,
+.account-sidebar-sections .item-container .item.selected .item-count-box.alt-count {
+  background: fade(@apple-sidebar-active-text, 25%);
+  color: @apple-sidebar-active-text;
+  box-shadow: none;
+  border-radius: 12px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+// Window in the background: grey capsule with normal text, like Apple Mail.
+body.is-blurred .account-sidebar-sections .item-container .item.selected {
+  background: @apple-sidebar-selected-bg !important;
+  color: @apple-sidebar-selected-text !important;
+}
+
+body.is-blurred .account-sidebar-sections .item-container .item.selected img.content-mask {
+  background-color: @apple-sidebar-icon !important;
+}
+
+body.is-blurred .account-sidebar-sections .item-container .item.selected .item-count-box,
+body.is-blurred .account-sidebar-sections .item-container .item.selected .item-count-box.alt-count {
+  background: @apple-badge-bg;
+  color: @apple-badge-text;
 }
