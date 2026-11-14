@@ -9,11 +9,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-node build-dark.js --check
+node build.js --check
 
 rm -rf dist
 mkdir -p dist/stage/Apple dist/stage/Apple-Dark
-cp -r package.json README.md styles dist/stage/Apple/
+cp -r apple-light/package.json apple-light/styles README.md dist/stage/Apple/
 cp -r apple-dark/package.json apple-dark/styles dist/stage/Apple-Dark/
 cp README.md dist/stage/Apple-Dark/
 
