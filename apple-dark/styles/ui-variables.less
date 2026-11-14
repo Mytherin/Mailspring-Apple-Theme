@@ -3,9 +3,11 @@
 // `ui-variables` to make their custom CSS react to the current theme.
 @import 'base/ui-variables';
 
-// This is the DARK palette, modelled on Apple Mail in macOS dark mode
-// (macOS dark system colors: window #1E1E1E, sidebar #2A2A2A,
-// selection #0058D0, systemBlue #0A84FF, systemRed #FF453A, ...).
+// This is the DARK palette, modelled on Apple Mail in macOS dark mode.
+// Window, sidebar, toolbar and composer colors are sampled from Apple Mail
+// screenshots (window #23282B, sidebar #1B1F22, dividers #383D40); the
+// rest are macOS dark system colors (selection #0058D0, systemBlue #0A84FF,
+// systemRed #FF453A, ...).
 // It must define every variable that styles/ui-variables.less defines.
 //
 // This file is hand-maintained. Everything else in apple-dark/styles is
@@ -23,15 +25,15 @@
 @gray: darken(@gray-base, 33.5%);
 @gray-light: darken(@gray-base, 46.7%);
 @gray-lighter: darken(@gray-base, 92.5%);
-@white: #1E1E1E;
+@white: #23282B;
 
-@background-primary: #262626;
-@background-off-primary: #2A2A2A;
-@background-secondary: #1E1E1E;
+@background-primary: #2A2F33;
+@background-off-primary: #2A2F33;
+@background-secondary: #23282B;
 @background-tertiary: #6d7987;
 
-@border-color-primary: #3A3A3C;
-@border-color-secondary: #38383A;
+@border-color-primary: #383D40;
+@border-color-secondary: #383D40;
 @border-color-tertiary: lighten(@background-tertiary, 10%);
 @border-color-divider: @border-color-secondary;
 
@@ -57,13 +59,13 @@
 @input-bg: #2C2C2E;
 @input-border-color: #48484A;
 
-@list-bg: #1E1E1E;
-@list-border: #353535;
+@list-bg: #23282B;
+@list-border: #383D40;
 @list-hover-bg: lighten(@list-bg, 4%);
 @list-selected-color: @text-color-inverse;
 @list-focused-color: @text-color;
 
-@toolbar-background-color: #2A2A2A;
+@toolbar-background-color: #23282B;
 @panel-background-color: #1B1F22;
 
 // ============================
@@ -74,8 +76,8 @@
 @accent: #636366;
 
 @accent-primary: @accent;
-@threadlist-bg: #1E1E1E;
-@messagelist-bg: #1E1E1E;
+@threadlist-bg: #23282B;
+@messagelist-bg: #23282B;
 @active-thread-text: @sidebar;
 @sidebar-text: #F0F4F7;
 @active-sidebar-text: #ffffff;
@@ -111,26 +113,26 @@
 @apple-star: #FF453A;
 
 // Thread list
-@apple-list-bg: #1E1E1E;
-@apple-list-separator: #353535;
-@apple-row-separator: #353535;
+@apple-list-bg: #23282B;
+@apple-list-separator: #383D40;
+@apple-row-separator: #383D40;
 @apple-selection-bg: #0058D0;
 @apple-selection-text: #FFFFFF;
 @apple-unread: #0A84FF;
 @apple-search-bg: #323232;
-@apple-hover-bg: #2C2C2E;
-@apple-subtle-bg: #2C2C2E;
+@apple-hover-bg: #2E3337;
+@apple-subtle-bg: #2E3337;
 @apple-checkbox-bg: #3A3A3C;
 @apple-quick-action-top: rgba(58, 58, 60, 0.75);
 @apple-quick-action-bottom: rgba(72, 72, 74, 0.75);
 
 // Message pane
-@apple-message-bg: #1E1E1E;
-@apple-message-pane-bg: #1E1E1E;
+@apple-message-bg: #23282B;
+@apple-message-pane-bg: #23282B;
 @apple-message-pane-divider: #141414;
-@apple-iframe-divider: #343434;
-@apple-card-bg: #262626;
-@apple-card-border: #343434;
+@apple-iframe-divider: #383D40;
+@apple-card-bg: #2A2F33;
+@apple-card-border: #383D40;
 @apple-card-shadow: rgba(0, 0, 0, 0.4);
 
 // Composer & recipient tokens
@@ -150,7 +152,7 @@
 @apple-menu-selected-text: #FFFFFF;
 
 // Toolbars
-@apple-toolbar-alt-bg: #2A2A2A;
+@apple-toolbar-alt-bg: #23282B;
 @apple-toolbar-icon: #B4B4B8;
 @apple-toolbar-divider: #3A3A3C;
 
