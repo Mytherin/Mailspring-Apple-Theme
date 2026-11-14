@@ -25,7 +25,22 @@ img.content-light {
   filter: contrast(110%) brightness(85%);
 }
 
-// Read messages are slightly dimmer than unread ones, like Apple Mail.
-.thread-list .list-item:not(.unread):not(.selected):not(.focused) {
-  color: fadeout(@text-color, 15%);
+// Message list secondary text, sampled from Apple Mail: snippets and dates
+// are a flat #9C9E9F (Mailspring fades the text color instead, which comes
+// out lighter). In the selected row the snippet is white and the date a
+// light blue.
+.thread-list .snippet,
+.thread-list .timestamp {
+  opacity: 1;
+  color: @text-color-subtle;
+}
+
+.thread-list .list-item.selected .snippet,
+.thread-list .list-item.focused .snippet {
+  color: @apple-selection-text;
+}
+
+.thread-list .list-item.selected .timestamp,
+.thread-list .list-item.focused .timestamp {
+  color: #BDD4F3;
 }
