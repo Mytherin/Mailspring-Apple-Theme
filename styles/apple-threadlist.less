@@ -1,7 +1,7 @@
 @import 'ui-variables';
 
 .list-container .list-item:hover {
-  background: #ffffff;
+  background: @apple-list-bg;
 }
 
 .thread-list-narrow .list-tabular .list-column.list-column-Item {
@@ -14,7 +14,7 @@
 .toolbar-ThreadList,
 .toolbar-MessageList {
   height: 100%;
-  background: #FFFFFF;
+  background: @apple-list-bg;
   border-bottom: 1px solid @border-color;
   padding-left: 10px !important;
   padding-right: 10px !important;
@@ -26,7 +26,7 @@
 
 .thread-list-narrow .snippet-and-labels {
   padding-bottom: 11px;
-  border-bottom: 1px solid #E9E9E9;
+  border-bottom: 1px solid @apple-list-separator;
 }
 
 // move search bar edges in slightly
@@ -36,7 +36,7 @@
 
 // jackiehluo -> Hide search bar when buttons appear in list mode
 .toolbar-ThreadList .selection-bar .inner {
-  background: #FFFFFF;
+  background: @apple-list-bg;
 }
 
 .list-tabular .list-tabular-item {
@@ -47,40 +47,40 @@
 .list-item.focused,
 .list-item.selected,
 .list-item.selected {
-  box-shadow: 0px 0px 0px 12px #ffffff !important;
+  box-shadow: 0px 0px 0px 12px @apple-list-bg !important;
   border-radius: 9px !important;
-  background: #0062E1;
-  color: #FFFFFF;
+  background: @apple-selection-bg;
+  color: @apple-selection-text;
   border: none !important;
-  border: 1px solid #E9E9E9 !important;
+  border: 1px solid @apple-list-separator !important;
 }
 
 body.is-blurred .list-container .list-item.focused,
 body.is-blurred .list-container .list-item.selected,
 body.is-blurred .thread-list.handler-split .list-item.selected {
-  background: #0062E1;
-  color: #FFFFFF;
+  background: @apple-selection-bg;
+  color: @apple-selection-text;
 }
 
 
 
 .list-container .list-item.focused, .list-container .list-item.selected, .thread-list.handler-split .list-item.selected {
-  background: #0062E1;
-  color: #FFFFFF;
+  background: @apple-selection-bg;
+  color: @apple-selection-text;
 }
 
 .body.is-blurred .list-container .list-item.focused, body.is-blurred .list-container .list-item.selected, body.is-blurred .thread-list.handler-split .list-item.selected {
-  background: #0062E1;
-  color: #FFFFFF;
+  background: @apple-selection-bg;
+  color: @apple-selection-text;
 }
 
 .thread-list .thread-icon.thread-icon-unread {
   background-image: none;
-  background-color: #388ADD !important;
+  background-color: @apple-unread !important;
 }
 
 .thread-list .list-item, .draft-list .list-item {
-  background-color: #ffffff;
+  background-color: @apple-list-bg;
 }
 
 .participants {
@@ -88,7 +88,7 @@ body.is-blurred .thread-list.handler-split .list-item.selected {
 }
 
 .thread-search-bar {
-  background: #ededed;
+  background: @apple-search-bg;
   border-radius: 99px;
   border-bottom: none !important;
   box-shadow: none !important;
@@ -128,16 +128,16 @@ body.is-blurred .thread-list.handler-split .list-item.selected {
 
 .column-MessageList {
   height: 100%;
-  background: #f9f9f9 !important;
-  border-left: 1px solid #e7e7e7;
+  background: @apple-message-pane-bg !important;
+  border-left: 1px solid @apple-message-pane-divider;
 }
 
 // Empty Warning
 
 .thread-list-empty-folder-bar {
-  color: #000000 !important;
-  background-color: #ffe4e4 !important;
-  border: 1px solid #ffd8d8!important;
+  color: @apple-warning-text !important;
+  background-color: @apple-warning-bg !important;
+  border: 1px solid @apple-warning-border !important;
   padding: 5px 5px 5px 18px !important;
   align-items: center !important;
   display: flex !important;
@@ -148,20 +148,20 @@ body.is-blurred .thread-list.handler-split .list-item.selected {
 }
 
 #sheet-container > div > div:nth-child(3) > div > div > div.column-ThreadList > div:nth-child(1) > div.thread-list-empty-folder-bar > div.btn {
-  background: #ffb5b5 !important;
+  background: @apple-warning-btn-bg !important;
   border-radius: 6px !important;
-  border: 1px solid #ffa9a9 !important;
+  border: 1px solid @apple-warning-btn-border !important;
   box-shadow: none !important;
-  color: black !important;
+  color: @apple-warning-btn-text !important;
 }
 
 #sheet-container > div > div:nth-child(3) > div > div > div.column-ThreadList > div:nth-child(1) > div.thread-list-empty-folder-bar > div.btn:hover {
-  background: #ffb5b5 !important;
-  border: 1px solid #ffa9a9 !important;
+  background: @apple-warning-btn-bg !important;
+  border: 1px solid @apple-warning-btn-border !important;
   filter: brightness(1.05) !important;
 }
 
 #sheet-container > div > div:nth-child(3) > div > div > div.column-DraftList > div > div > div.scroll-region > div.scroll-region-content > div > div.list-rows > div > div:nth-child(2) > div {
-  background-color: #ffffff;
-  border-bottom: 1px solid #dddddd !important;
+  background-color: @apple-list-bg;
+  border-bottom: 1px solid @apple-row-separator !important;
 }

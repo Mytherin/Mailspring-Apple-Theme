@@ -1,0 +1,167 @@
+// All themes need a file called `ui-variables` that extends from the base
+// variables and overrides colors, padding, etc. Other plugins import
+// `ui-variables` to make their custom CSS react to the current theme.
+@import 'base/ui-variables';
+
+// This is the DARK palette, modelled on Apple Mail in macOS dark mode
+// (macOS dark system colors: window #1E1E1E, sidebar #2A2A2A,
+// selection #0058D0, systemBlue #0A84FF, systemRed #FF453A, ...).
+// It must define every variable that styles/ui-variables.less defines.
+//
+// This file is hand-maintained. Everything else in apple-dark/styles is
+// copied from ../../styles by build-dark.js.
+
+// ============================
+//  Mailspring base overrides
+// ============================
+// These recolor Mailspring's own components (menus, popovers, inputs,
+// preferences, dialogs) and the message body text.
+
+@gray-base: #ffffff;
+@gray-darker: darken(@gray-base, 13.5%);
+@gray-dark: darken(@gray-base, 20%);
+@gray: darken(@gray-base, 33.5%);
+@gray-light: darken(@gray-base, 46.7%);
+@gray-lighter: darken(@gray-base, 92.5%);
+@white: #1E1E1E;
+
+@background-primary: #262626;
+@background-off-primary: #2A2A2A;
+@background-secondary: #1E1E1E;
+@background-tertiary: #6d7987;
+
+@border-color-primary: #3A3A3C;
+@border-color-secondary: #38383A;
+@border-color-tertiary: lighten(@background-tertiary, 10%);
+@border-color-divider: @border-color-secondary;
+
+@text-color: #DFDFDF;
+@text-color-subtle: fadeout(@text-color, 25%);
+@text-color-very-subtle: fadeout(@text-color, 45%);
+@text-color-inverse: #ffffff;
+@text-color-inverse-subtle: fadeout(@text-color-inverse, 20%);
+@text-color-inverse-very-subtle: fadeout(@text-color-inverse, 50%);
+@text-color-heading: #ffffff;
+@text-color-link: #419CFF;
+@text-color-link-hover: lighten(#419CFF, 8%);
+@text-color-link-active: lighten(#419CFF, 8%);
+@component-active-bg: @text-color;
+
+@standard-shadow-color: rgba(0, 0, 0, 0.5);
+@btn-border-color: fadeout(#ffffff, 85%);
+@btn-default-bg-color: #48484A;
+@btn-icon-color: #A1A1A6;
+@dropdown-default-bg-color: #2C2C2E;
+@dropdown-default-border-color: #3A3A3C;
+
+@input-bg: #2C2C2E;
+@input-border-color: #48484A;
+
+@list-bg: #1E1E1E;
+@list-border: #353535;
+@list-hover-bg: lighten(@list-bg, 4%);
+@list-selected-color: @text-color-inverse;
+@list-focused-color: @text-color;
+
+@toolbar-background-color: #2A2A2A;
+@panel-background-color: #2A2A2A;
+
+// ============================
+//  Theme variables
+// ============================
+
+@sidebar: #2A2A2A;
+@accent: #636366;
+
+@accent-primary: @accent;
+@threadlist-bg: #1E1E1E;
+@messagelist-bg: #1E1E1E;
+@active-thread-text: @sidebar;
+@sidebar-text: #DFDFDF;
+@active-sidebar-text: #ffffff;
+@border-color: #141414;
+@danger: #FF453A;
+@minimize: #FFD60A;
+@maximize: #32D74B;
+@swipe-archive: #32D74B;
+@swipe-snooze: #FFD60A;
+@swipe-trash: @danger;
+@invalid: @danger;
+
+@sidebar-margin: 15px;
+
+// ============================
+//  Apple palette (dark)
+// ============================
+
+// Text
+@apple-text: #DFDFDF;
+@apple-search-text: #DFDFDF;
+
+// Sidebar
+@apple-sidebar-bg: #2A2A2A;
+@apple-sidebar-heading: #8D8D92;
+@apple-sidebar-selected-bg: #464646;
+@apple-sidebar-selected-text: #ffffff;
+@apple-sidebar-icon: #0A84FF;
+@apple-sidebar-divider: #141414;
+@apple-badge-bg: #464646;
+@apple-badge-text: #B4B4B8;
+@apple-starred: #FFD60A;
+@apple-star: #FF453A;
+
+// Thread list
+@apple-list-bg: #1E1E1E;
+@apple-list-separator: #353535;
+@apple-row-separator: #353535;
+@apple-selection-bg: #0058D0;
+@apple-selection-text: #FFFFFF;
+@apple-unread: #0A84FF;
+@apple-search-bg: #323232;
+@apple-hover-bg: #2C2C2E;
+@apple-subtle-bg: #2C2C2E;
+@apple-checkbox-bg: #3A3A3C;
+@apple-quick-action-top: rgba(58, 58, 60, 0.75);
+@apple-quick-action-bottom: rgba(72, 72, 74, 0.75);
+
+// Message pane
+@apple-message-bg: #1E1E1E;
+@apple-message-pane-bg: #1E1E1E;
+@apple-message-pane-divider: #141414;
+@apple-iframe-divider: #343434;
+@apple-card-bg: #262626;
+@apple-card-border: #343434;
+@apple-card-shadow: rgba(0, 0, 0, 0.4);
+
+// Composer & recipient tokens
+@apple-send-btn: #0A84FF;
+@apple-token-border: #48484A;
+@apple-token-hover-bg: #3A3A3C;
+@apple-token-selected-bg: #5A5A5E;
+@apple-token-selected-border: #636366;
+@apple-token-selected-hover-bg: #636366;
+@apple-token-selected-hover-border: #6E6E73;
+@apple-token-invalid-bg: #5C2B2B;
+@apple-token-invalid-hover-bg: #6B3232;
+@apple-token-invalid-text: #FFFFFF;
+@apple-popover-bg: #2C2C2E;
+@apple-popover-border: #3A3A3C;
+@apple-menu-selected-bg: #464646;
+@apple-menu-selected-text: #FFFFFF;
+
+// Toolbars
+@apple-toolbar-alt-bg: #2A2A2A;
+@apple-toolbar-icon: #B4B4B8;
+@apple-toolbar-divider: #3A3A3C;
+
+// Scrollbars
+@apple-scrollbar: fade(#ffffff, 20%);
+@apple-scrollbar-active: fade(#ffffff, 35%);
+
+// "Empty folder" warning bar
+@apple-warning-bg: #3D2222;
+@apple-warning-border: #5C2B2B;
+@apple-warning-text: #FFB4AE;
+@apple-warning-btn-bg: #5C2B2B;
+@apple-warning-btn-border: #7A3636;
+@apple-warning-btn-text: #FFFFFF;

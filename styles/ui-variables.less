@@ -3,6 +3,10 @@
 // `ui-variables` to make their custom CSS react to the current theme.
 @import 'base/ui-variables';
 
+// This is the LIGHT palette. The dark palette lives in
+// apple-dark/styles/ui-variables.less and defines the same variables.
+// Every color used by the apple-*.less files should come from here.
+
 // Default
 @sidebar: #E7E7E7;
 @accent: #DADADA;
@@ -43,3 +47,79 @@
 @invalid: @danger;
 
 @sidebar-margin: 15px;
+
+// ============================
+//  Apple palette (light)
+// ============================
+
+// Text
+@apple-text: #000000;
+@apple-search-text: #231f20;
+
+// Sidebar
+@apple-sidebar-bg: #E9E9E9;
+@apple-sidebar-heading: #AAA9AA;
+@apple-sidebar-selected-bg: #D0D0D0;
+@apple-sidebar-selected-text: #000000;
+@apple-sidebar-icon: #0276FD;
+@apple-sidebar-divider: #dddddd;
+@apple-badge-bg: #D0D0D0;
+@apple-badge-text: #6B6B6B;
+@apple-starred: #FABB25;
+@apple-star: #ff0000;
+
+// Thread list
+@apple-list-bg: #FFFFFF;
+@apple-list-separator: #E9E9E9;
+@apple-row-separator: #dddddd;
+@apple-selection-bg: #0062E1;
+@apple-selection-text: #FFFFFF;
+@apple-unread: #388ADD;
+@apple-search-bg: #ededed;
+@apple-hover-bg: tint(@sidebar, 90%);
+@apple-subtle-bg: #f5f5f5;
+@apple-checkbox-bg: #ffffff;
+@apple-quick-action-top: rgba(241, 241, 241, 0.75);
+@apple-quick-action-bottom: rgba(253, 253, 253, 0.75);
+
+// Message pane
+@apple-message-bg: #ffffff;
+@apple-message-pane-bg: #f9f9f9;
+@apple-message-pane-divider: #e7e7e7;
+@apple-iframe-divider: #e7e7e7;
+@apple-card-bg: #ffffff;
+@apple-card-border: #E2E3E3;
+@apple-card-shadow: #e0e0e0;
+
+// Composer & recipient tokens
+@apple-send-btn: #30c5ff;
+@apple-token-border: #E2E3E3;
+@apple-token-hover-bg: #E9E9E9;
+@apple-token-selected-bg: #b3b3b3;
+@apple-token-selected-border: #aaaaaa;
+@apple-token-selected-hover-bg: #c2c2c2;
+@apple-token-selected-hover-border: #b9b9b9;
+@apple-token-invalid-bg: rgb(255, 180, 180);
+@apple-token-invalid-hover-bg: rgb(255, 188, 188);
+@apple-token-invalid-text: #000000;
+@apple-popover-bg: #E9E9E9;
+@apple-popover-border: #dddddd;
+@apple-menu-selected-bg: #D0D0D0;
+@apple-menu-selected-text: #000000;
+
+// Toolbars
+@apple-toolbar-alt-bg: tint(@sidebar, 90%);
+@apple-toolbar-icon: #6B6B6B;
+@apple-toolbar-divider: #ECECEC;
+
+// Scrollbars
+@apple-scrollbar: fade(@sidebar, 20%);
+@apple-scrollbar-active: fade(@sidebar, 50%);
+
+// "Empty folder" warning bar
+@apple-warning-bg: #ffe4e4;
+@apple-warning-border: #ffd8d8;
+@apple-warning-text: #000000;
+@apple-warning-btn-bg: #ffb5b5;
+@apple-warning-btn-border: #ffa9a9;
+@apple-warning-btn-text: black;

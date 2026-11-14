@@ -1,0 +1,31 @@
+@import 'ui-variables';
+
+// Dark-only rules that can't be expressed with variables alone.
+// This file is hand-maintained (not copied by build-dark.js).
+
+// Native controls, scrollbars and form widgets render in dark mode.
+:root {
+  color-scheme: dark;
+}
+
+// Mailspring's bundled icons are dark glyphs drawn for light backgrounds.
+img.content-dark,
+img.content-light {
+  filter: invert(100%);
+}
+
+// Background-image thread icons (attachment, etc.). The unread dot and the
+// star are masks colored by the theme, so leave those alone.
+.thread-icon:not(.thread-icon-unread):not(.thread-icon-star) {
+  filter: invert(100%);
+}
+
+// Account labels were picked for a white background; tone them down.
+.mail-label {
+  filter: contrast(110%) brightness(85%);
+}
+
+// Read messages are slightly dimmer than unread ones, like Apple Mail.
+.thread-list .list-item:not(.unread):not(.selected):not(.focused) {
+  color: fadeout(@text-color, 15%);
+}

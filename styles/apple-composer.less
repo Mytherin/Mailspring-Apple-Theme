@@ -22,7 +22,7 @@
 
 // Replacing focused state with theme accent
 #message-list .message-item-wrap .message-item-white-wrap.composer-outer-wrap {
-  background: white;
+  background: @apple-card-bg;
   &.focused {
     box-shadow: 0 0 0 1px @accent;
   }
@@ -33,7 +33,7 @@
   .dropdown-component
   .signature-button-dropdown
   .only-item {
-  background: white;
+  background: @apple-card-bg;
 }
 
 // make action bar at bottom of composer a bit darker than background
@@ -78,17 +78,17 @@ body.platform-win32 .button-dropdown.btn-emphasis .secondary-picker {
 
 body.platform-win32 .button-dropdown.btn-emphasis .primary-item:hover {
   border-radius: 6px 0px 0px 6px;
-  background: #30c5ff !important;
+  background: @apple-send-btn !important;
 }
 
 body.platform-win32 .button-dropdown.btn-emphasis .secondary-picker:hover {
   border-radius: 0px 6px 6px 0px;
-  background: #30c5ff !important;
+  background: @apple-send-btn !important;
 }
 
 body.platform-win32 .button-dropdown.btn-emphasis .primary-item, body.platform-win32 .button-dropdown.btn-emphasis .secondary-picker, body.platform-win32 .button-dropdown.btn-emphasis .only-item {
   border: 0;
-  background: #30c5ff !important;
+  background: @apple-send-btn !important;
 }
 
 #message-list .message-item-wrap .message-item-white-wrap.composer-outer-wrap .composer-action-bar-wrap {
@@ -127,7 +127,7 @@ body.platform-win32 .token {
 
 .tokenizing-field .token {
   box-shadow: none !important;
-  border: 1px solid#E2E3E3;
+  border: 1px solid @apple-token-border;
 }
 
 #message-list .message-item-wrap .message-item-white-wrap.composer-outer-wrap.focused  {
@@ -160,18 +160,18 @@ body.platform-win32 .token {
 }
 
 body.platform-win32 .token:hover {
-  background: #E9E9E9 !important;
+  background: @apple-token-hover-bg !important;
 }
 
 body.platform-win32 .token.selected:hover {
-  background: #c2c2c2 !important;
-  border: 1px solid #b9b9b9 !important;
+  background: @apple-token-selected-hover-bg !important;
+  border: 1px solid @apple-token-selected-hover-border !important;
   color: #ffffff !important;
 }
 
 .tokenizing-field .token.selected, .tokenizing-field .token.dragging {
-  background: #b3b3b3 !important;
-  border: 1px solid #aaaaaa !important;
+  background: @apple-token-selected-bg !important;
+  border: 1px solid @apple-token-selected-border !important;
   border-radius: 3px;
   margin: 0 4px 0 0;
   color: #ffffff !important;
@@ -195,41 +195,41 @@ body.platform-win32 .token.selected:hover {
 }
 
 .menu .item.selected {
-  background: #D0D0D0 !important;
-  color: #000000 !important;
+  background: @apple-menu-selected-bg !important;
+  color: @apple-menu-selected-text !important;
   border-radius: 6px;
 }
 
 .menu .item.selected .primary, .menu .item:active .primary {
-  color: #000000;
+  color: @apple-menu-selected-text;
 }
 
 .tokenizing-field .content-container {
-  border: 1px solid #dddddd;
+  border: 1px solid @apple-popover-border;
   box-shadow: none;
   border-radius: 2px;
-  background-color: #E9E9E9;
+  background-color: @apple-popover-bg;
   position: absolute;
   z-index: 3;
   border-radius: 6px !important;
 }
 
 body.is-blurred .tokenizing-field .token:not(.invalid) {
-  background: #E9E9E9;
+  background: @apple-token-hover-bg;
 }
 
 .tokenizing-field .token.invalid, .tokenizing-field .token.invalid:hover, .tokenizing-field .token.invalid.selected, .tokenizing-field .token.invalid.dragging {
-  color: #000000 !important;
-  background: rgb(255, 180, 180) !important;
+  color: @apple-token-invalid-text !important;
+  background: @apple-token-invalid-bg !important;
   border: none;
   box-shadow: none;
 }
 
 .composer-inner-wrap .composer-action-bar-wrap, .composer-full-window .composer-inner-wrap .composer-action-bar-wrap {
-  background: #ffffff !important;
+  background: @apple-card-bg !important;
 }
 
 body.platform-win32 .token.invalid:hover {
-  color: #000000 !important;
-  background: rgb(255, 188, 188) !important;
+  color: @apple-token-invalid-text !important;
+  background: @apple-token-invalid-hover-bg !important;
 }

@@ -1,0 +1,12 @@
+{
+  "name": "Apple-Dark",
+  "displayName": "Apple Dark",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "Apple Mail dark mode for Mailspring",
+  "license": "",
+  "engines": {
+    "mailspring": ""
+  },
+  "private": true
+}

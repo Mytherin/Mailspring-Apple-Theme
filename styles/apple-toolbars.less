@@ -34,7 +34,7 @@
 .layout-mode-list .toolbar-MessageList,
 .sheet-toolbar-container.mode-popout {
   background: transparent;
-  background-color: tint(@sidebar, 90%);
+  background-color: @apple-toolbar-alt-bg;
   border: none;
 }
 
@@ -73,8 +73,8 @@ body.platform-win32 .sheet-toolbar-container .btn-toolbar:hover {
 }
 
 .thread-search-bar {
-    background: #ffffff;
-    color: #231f20;
+    background: @apple-list-bg;
+    color: @apple-search-text;
     margin-top: 10.5px;
     border-radius: 30px;
 }
@@ -108,7 +108,7 @@ body.platform-win32 .sheet-toolbar-container .btn-toolbar {
 
 .sheet-toolbar .button-group .btn.btn-toolbar:last-child {
   margin-left: -6px !important;
-  border-right: 1px solid #ECECEC !important;
+  border-right: 1px solid @apple-toolbar-divider !important;
   height: 14px !important;
   display: inline-grid !important;
   transform: translateY(6px) !important;
@@ -121,5 +121,5 @@ body.platform-linux .toolbar-menu-control .btn-toolbar, body.platform-win32.wind
 }
 
 .sheet-toolbar .btn-toolbar img.content-mask {
-  background-color: #6B6B6B !important;
+  background-color: @apple-toolbar-icon !important;
 }

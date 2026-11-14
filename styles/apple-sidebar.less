@@ -9,7 +9,7 @@
 .account-sidebar,
 .toolbar-RootSidebar {
   height: 100%;
-  background-color: #E9E9E9;
+  background-color: @apple-sidebar-bg;
   // If NOT Retina display, subpixel-antialias fonts instead
   @media not screen and (-webkit-min-device-pixel-ratio: 1.3),
     not screen and (-o-min-device-pixel-ratio: 13/10),
@@ -39,7 +39,7 @@
 .account-sidebar .heading {
   font-size: 12px;
   font-weight: bold;
-  color: #AAA9AA;
+  color: @apple-sidebar-heading;
   margin-bottom: 10px;
   padding: 0;
 }
@@ -126,8 +126,8 @@
 //====================================================
 
 .outline-view .item .item-count-box.alt-count {
-  background: #D0D0D0;
-  color: #6B6B6B;
+  background: @apple-badge-bg;
+  color: @apple-badge-text;
   border-radius: 12px;
   padding-left: 4px;
   padding-right: 4px;
@@ -151,14 +151,14 @@
 // transitioning background instead of opacity
 // so the location tooltip isn't affected
 .scrollbar-track .scrollbar-handle {
-  background: fade(@sidebar, 20%);
+  background: @apple-scrollbar;
   border: none !important;
   cursor: -webkit-grab;
   transition: background 300ms;
 }
 
 .scrollbar-track.dragging .scrollbar-handle {
-  background: fade(@sidebar, 50%);
+  background: @apple-scrollbar-active;
   cursor: -webkit-grabbing;
 }
 
@@ -200,9 +200,9 @@
 }
 
 .account-sidebar-sections section .item-container .item.selected {
-  background: #D0D0D0 !important;
+  background: @apple-sidebar-selected-bg !important;
   border-radius: 6px;
-  color: #000000 !important;
+  color: @apple-sidebar-selected-text !important;
   padding-left: 16px !important;
   margin-left: -16px !important;
 }
@@ -218,7 +218,7 @@
   max-width: 190px !important;
   position: relative;
   width: 190px !important;
-  border-right: 1px solid #dddddd;
+  border-right: 1px solid @apple-sidebar-divider;
   z-index: 99;
 }
 
@@ -228,11 +228,11 @@
 }
 
 .account-sidebar .item img.content-mask, .account-sidebar .add-item-button img {
-  background-color: #0276FD !important;
+  background-color: @apple-sidebar-icon !important;
 }
 
 .account-sidebar .add-item-button img #Starred {
-  background-color: #FABB25 !important;
+  background-color: @apple-starred !important;
 }
 
 .account-sidebar {
@@ -240,7 +240,7 @@
 }
 
 .thread-list .thread-icon.thread-icon-star, .thread-list .thread-icon-star-on-hover:hover {
-  background-color: #ff0000;
+  background-color: @apple-star;
 }
 
 .sheet-toolbar .btn.btn-toolbar.item-compose {
@@ -248,7 +248,7 @@
 }
 
 .sidebar-activity {
-  background: #E9E9E9;
+  background: @apple-sidebar-bg;
 }
 
 .account-switcher {

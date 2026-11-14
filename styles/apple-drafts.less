@@ -8,11 +8,11 @@
 
 .draft-list .list-container .list-item.selected,
 .draft-list .list-tabular .list-tabular-item.keyboard-cursor {
-  background: white;
+  background: @apple-list-bg;
 }
 
 .draft-list .list-tabular .list-tabular-item .checkmark .inner {
-  background-color: white;
+  background-color: @apple-checkbox-bg;
   border-color: tint(@sidebar, 75%);
 }
 
@@ -25,13 +25,13 @@
 // Make draft-list items slightly darker on hover
 // Using !important so multiple selection actions
 .draft-list .list-tabular .list-tabular-item:hover {
-  background: tint(@sidebar, 90%) !important;
+  background: @apple-hover-bg !important;
 }
 
 // Center vertically regardless of list item height
 .draft-list .sending-progress {
   align-self: center;
-  background-color: #f5f5f5;
+  background-color: @apple-subtle-bg;
   border: none;
   margin-top: 0;
 }

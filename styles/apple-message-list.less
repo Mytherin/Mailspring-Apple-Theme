@@ -100,17 +100,17 @@
 }
 
 #message-list .message-item-area .message-iframe-container {
-  border-top: 1px solid #e7e7e7;
+  border-top: 1px solid @apple-iframe-divider;
 }
 
 #message-list .message-item-wrap {
-  box-shadow: #e0e0e0 0px 3px 10px 0px;
+  box-shadow: @apple-card-shadow 0px 3px 10px 0px;
   margin: 5px;
   margin-left: 20px;
   margin-right: 20px;
   border-radius: 6px !important;
   padding-bottom: 0px;
-  border: 1px solid#E2E3E3;
+  border: 1px solid @apple-card-border;
 }
 
 body.platform-win32 #message-list .message-item-wrap .message-item-white-wrap {
@@ -118,7 +118,7 @@ body.platform-win32 #message-list .message-item-wrap .message-item-white-wrap {
 }
 
 #message-list {
-  background: #ffffff;
+  background: @apple-message-bg;
 }
 
 body.platform-win32 .button-dropdown .primary-item {
@@ -127,12 +127,12 @@ body.platform-win32 .button-dropdown .primary-item {
 
 #message-list .footer-reply-area-wrap {
   border-top: none;
-  box-shadow: #e0e0e0 0px 3px 10px 0px;
+  box-shadow: @apple-card-shadow 0px 3px 10px 0px;
   margin: 5px;
   margin-left: 20px;
   margin-right: 20px;
   border-radius: 6px !important;
-  border: 1px solid#E2E3E3;
+  border: 1px solid @apple-card-border;
 }
 
 #message-list .message-subject-wrap {
@@ -158,5 +158,5 @@ body.platform-win32 .button-dropdown .primary-item {
 
 body.platform-win32 .button-dropdown .primary-item:hover,
 body.platform-win32 .button-dropdown .secondary-picker:hover {
-  background: #ffffff;
+  background: @apple-card-bg;
 }
