@@ -234,3 +234,134 @@ body.platform-win32 .token.invalid:hover {
   color: @apple-token-invalid-text !important;
   background: @apple-token-invalid-hover-bg !important;
 }
+//====================================================
+//  Apple-style composer
+//====================================================
+//
+// Measured from Apple Mail's New Message window: 40px header rows with
+// grey labels and hairline dividers running to the right edge, and a
+// formatting bar of small grey rounded controls.
+
+// Header rows (To, Cc, Subject, From)
+.composer-participant-field {
+  min-height: 40px;
+  color: @apple-composer-text;
+}
+
+.composer-participant-field .tokenizing-field-label,
+.composer-inner-wrap .composer-field-label {
+  color: @apple-composer-label;
+  font-size: 13px;
+  padding-top: 11px;
+}
+
+.composer-participant-field:after,
+.composer-inner-wrap .composer-subject:after {
+  left: 22px;
+  right: 0;
+  width: auto;
+  background: @apple-composer-divider;
+}
+
+.composer-inner-wrap .composer-subject input {
+  padding: 11px 22px 9px 22px;
+  font-size: 13px;
+  color: @apple-composer-text;
+
+  &::-webkit-input-placeholder {
+    color: @apple-composer-label;
+  }
+}
+
+// Popout (New Message) window uses the plain window background.
+.composer-full-window,
+.composer-full-window .composer-outer-wrap,
+.composer-full-window .RichEditor-toolbar .inner,
+.composer-full-window .composer-inner-wrap .composer-action-bar-wrap {
+  background: @apple-composer-bg;
+}
+
+.composer-full-window .composer-inner-wrap .composer-action-bar-wrap {
+  border-top: 1px solid @apple-composer-divider;
+  box-shadow: none;
+}
+
+// Formatting bar: small grey rounded controls, no rule underneath.
+.RichEditor-toolbar .floating-container {
+  border-bottom: none;
+}
+
+.RichEditor-toolbar .inner {
+  padding: 8px 22px;
+  gap: 1px;
+}
+
+.RichEditor-toolbar .inner > button,
+.RichEditor-toolbar .inner > div:not(.color-picker) > button {
+  flex: 0 0 auto;
+  max-width: none;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: @apple-format-bg;
+  color: @apple-format-icon;
+  font-size: 12px;
+
+  &:hover {
+    background: @apple-format-hover-bg;
+    color: @apple-format-icon;
+  }
+
+  &.active {
+    background: @apple-format-active-bg;
+    color: @apple-format-active-icon;
+  }
+}
+
+.RichEditor-toolbar button.with-select select {
+  color: inherit;
+  background: none;
+}
+
+// Buttons in a section form one segmented control: square inner corners,
+// rounded ends.
+.RichEditor-toolbar .inner > button {
+  border-radius: 0;
+}
+
+.RichEditor-toolbar .inner > button:first-child,
+.RichEditor-toolbar .inner > .divider + button {
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.RichEditor-toolbar .inner > button:last-child,
+.RichEditor-toolbar .inner > button:has(+ .divider) {
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+// Sections are separated by a gap rather than a line.
+.RichEditor-toolbar .divider {
+  border-right: none;
+  width: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+// From: plain text like the other fields, not a bordered dropdown.
+.composer-participant-field.from-field .button-dropdown {
+  .primary-item,
+  .only-item,
+  .secondary-picker {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: @apple-composer-text;
+    font-size: 13px;
+  }
+}
