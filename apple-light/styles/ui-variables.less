@@ -3,6 +3,16 @@
 // `ui-variables` to make their custom CSS react to the current theme.
 @import 'base/ui-variables';
 
+// Rounder corners for every Mailspring control, card and menu.
+@border-radius-base: 7px;
+@border-radius-large: 10px;
+@border-radius-small: 5px;
+
+// One sidebar colour on every page. Mailspring otherwise blends its own for
+// the calendar, contacts and settings sidebars.
+@source-list-bg: @apple-sidebar-bg;
+@source-list-inset-bg: @apple-sidebar-bg;
+
 // This is the LIGHT palette. The dark palette lives in
 // apple-dark/styles/ui-variables.less and must define the same variables.
 // This file is hand-maintained; the other files in this folder are

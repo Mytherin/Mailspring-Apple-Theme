@@ -23,3 +23,40 @@ input[type='email']:focus,
 .search-container .content-container .item.selected {
   background: @accent;
 }
+
+// Mailspring draws square 2px boxes around fields and buttons on Windows.
+// Use the same rounded hairline as everywhere else.
+body.platform-win32 {
+  input[type='text'],
+  input[type='email'],
+  input[type='date'],
+  input[type='number'],
+  input[type='password'],
+  input[type='search'],
+  input[type='url'],
+  textarea {
+    border-radius: @border-radius-base;
+    box-shadow: 0 0 0 1px @apple-capsule-border;
+
+    &:focus {
+      border-radius: @border-radius-base;
+      box-shadow: 0 0 0 1px @accent;
+    }
+  }
+
+  .btn {
+    border-radius: @border-radius-base;
+    box-shadow: 0 0 0 1px @apple-capsule-border;
+  }
+
+  .btn.btn-emphasis:hover,
+  .btn.btn-danger:hover {
+    border-radius: @border-radius-base;
+  }
+
+  // The composer's subject line has no box of its own.
+  .composer-inner-wrap .composer-subject input[type='text'],
+  .composer-inner-wrap .composer-subject input[type='text']:focus {
+    box-shadow: none;
+  }
+}

@@ -1,7 +1,11 @@
 @import 'ui-variables';
 
-.preferences-sidebar,
-.preferences-content {
+.preferences-sidebar {
+  background: @apple-sidebar-bg;
+}
+
+// Two classes, to outrank Mailspring's lighter settings background.
+.preferences-wrap .preferences-content {
   background: @messagelist-bg;
 }
 
