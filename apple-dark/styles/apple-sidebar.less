@@ -22,12 +22,17 @@
 .column-RootSidebar,
 .toolbar-RootSidebar {
   height: 100%;
-  min-width: 190px !important;
-  max-width: 190px !important;
   position: relative;
-  width: 190px !important;
   border-right: 1px solid @apple-sidebar-divider;
   z-index: 99;
+}
+
+// Only the column is fixed: Mailspring sizes .toolbar-RootSidebar itself, to
+// span the navigation rail plus the sidebar.
+.column-RootSidebar {
+  min-width: 190px !important;
+  max-width: 190px !important;
+  width: 190px !important;
 }
 
 .notifications {
@@ -304,10 +309,39 @@ body.is-blurred .account-sidebar .item.selected img.content-mask {
   background-color: @apple-star;
 }
 
-.sheet-toolbar .btn.btn-toolbar.item-compose {
-  transform: translateX(-15px);
-}
-
 .sidebar-activity {
   background: @apple-sidebar-bg;
+}
+
+//====================================================
+//  Heading hover controls
+//====================================================
+
+// Mailspring reveals "Hide" and "+" on hover by switching them from
+// display: none. Keep them on the heading's line and always laid out, only
+// invisible, so nothing below moves as the pointer passes over.
+.account-sidebar .outline-view .heading {
+  display: flex;
+  height: 14px;
+
+  .text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .collapse-button,
+  .add-item-button {
+    display: flex;
+    align-items: center;
+    height: 14px;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
+.account-sidebar .outline-view:hover .heading {
+  .collapse-button,
+  .add-item-button {
+    visibility: visible;
+  }
 }
